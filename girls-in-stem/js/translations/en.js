@@ -1,0 +1,16 @@
+export default {
+  'nav.menu': 'Menu',
+  'nav.home': 'Home',
+  'nav.events': 'Explore Events',
+  'nav.about': 'About',
+  'nav.organizer': 'Organizer Portal',
+  'hero.title': 'Your next big thing starts here.',
+  'hero.subtitle': 'Discover opportunities, explore technology and connect with a new generation of innovators.',
+  'hero.explore': 'Explore Events',
+  'hero.organizers': 'For Organizers',
+  'field.discover': 'Discover',
+  'field.create': 'Create',
+  'field.inspire': 'Inspire',
+  'about.title': 'About GIRLS-IN-FTC',
+  'about.text': 'We help girls aged 12–18 find STEM opportunities, and help FTC teams run educational outreach and report on its results.',
+};
