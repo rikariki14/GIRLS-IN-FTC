@@ -13,3 +13,19 @@ burger.addEventListener('click', () => {
   const isOpen = menu.classList.toggle('is-open');
   burger.setAttribute('aria-expanded', isOpen);
 });
+import { events } from './data.js';
+import { createEventCard, initCatalog } from './events.js';
+
+const featured = document.querySelector('#featured');
+
+function renderFeatured() {
+  if (!featured) return;
+  featured.replaceChildren(...events.slice(0, 3).map(createEventCard));
+}
+
+renderFeatured();
+document.addEventListener('langchange', renderFeatured);
+initCatalog();
+import { initEventDetails } from './event-details.js';
+
+initEventDetails();
