@@ -39,3 +39,4 @@ import { initReports } from './reports.js';
 
 initReports();
 import './ai.js';
+import './auth.js';

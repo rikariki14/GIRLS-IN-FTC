@@ -27,12 +27,18 @@
   </header>
 
   <main>
-        <main class="container section">
+          <main class="container section">
     <h1 data-i18n="login.title"></h1>
     <p class="lead" data-i18n="login.note"></p>
-    <div class="actions">
-      <a class="button button--primary" href="dashboard.html" data-i18n="login.enter"></a>
-    </div>
+    <form class="event-form" id="login-form">
+      <label class="wide"><span data-i18n="login.password"></span>
+        <input type="password" name="password" autocomplete="off" required>
+      </label>
+      <p class="wide" id="login-error" role="alert"></p>
+      <div class="actions">
+        <button class="button button--primary" type="submit" data-i18n="login.enter"></button>
+      </div>
+    </form>
   </main>
 
     <footer class="footer">
