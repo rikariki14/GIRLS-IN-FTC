@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIRLS-IN-FTC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="container nav">
+      <a class="logo" href="index.html">GIRLS-IN-FTC</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu"></button>
+      <div class="menu" id="menu">
+        <a href="index.html" data-i18n="nav.home"></a>
+        <a href="events.html" data-i18n="nav.events"></a>
+        <a href="index.html#about" data-i18n="nav.about"></a>
+        <a href="login.html" data-i18n="nav.organizer"></a>
+        <div class="lang">
+          <button type="button" data-lang="ru">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+          <main class="container section workspace">
+    <nav class="sidebar">
+      <a href="dashboard.html" data-i18n="side.overview"></a>
+      <a href="manage-events.html" aria-current="page" data-i18n="side.manage"></a>
+      <a href="reports.html" data-i18n="side.reports"></a>
+      <a href="index.html" data-i18n="side.logout"></a>
+    </nav>
+    <div class="workspace__content">
+      <h1 data-i18n="side.manage"></h1>
+      <p data-i18n="manage.note"></p>
+
+      <form class="event-form" id="add">
+        <h2 id="form-title" data-i18n="manage.add"></h2>
+        <label><span data-i18n="form.title"></span><input name="title" maxlength="80" required></label>
+        <label><span data-i18n="info.category"></span>
+          <select name="category">
+            <option value="coding" data-i18n="category.coding"></option>
+            <option value="robotics" data-i18n="category.robotics"></option>
+            <option value="engineering" data-i18n="category.engineering"></option>
+            <option value="science" data-i18n="category.science"></option>
+            <option value="ai" data-i18n="category.ai"></option>
+            <option value="design" data-i18n="category.design"></option>
+          </select>
+        </label>
+        <label class="wide"><span data-i18n="form.description"></span><textarea name="description" rows="3" maxlength="500" required></textarea></label>
+        <label><span data-i18n="info.date"></span><input type="date" name="date" required></label>
+        <label><span data-i18n="filter.country"></span>
+          <select name="country">
+            <option value="kz" data-i18n="country.kz"></option>
+            <option value="de" data-i18n="country.de"></option>
+            <option value="int" data-i18n="country.int"></option>
+          </select>
+        </label>
+        <label><span data-i18n="form.city"></span><input name="city" maxlength="50" required></label>
+        <label><span data-i18n="info.format"></span>
+          <select name="format">
+            <option value="offline" data-i18n="format.offline"></option>
+            <option value="online" data-i18n="format.online"></option>
+          </select>
+        </label>
+        <label><span data-i18n="form.minAge"></span><input type="number" name="minAge" min="12" max="18" value="12" required></label>
+        <label><span data-i18n="form.maxAge"></span><input type="number" name="maxAge" min="12" max="18" value="18" required></label>
+        <label><span data-i18n="form.planned"></span><input type="number" name="planned" min="0" value="20" required></label>
+        <label><span data-i18n="form.actual"></span><input type="number" name="actual" min="0" value="0" required></label>
+        <label><span data-i18n="info.url"></span><input type="url" name="url" placeholder="https://example.com" required></label>
+        <label><span data-i18n="info.status"></span>
+          <select name="status">
+            <option value="open" data-i18n="status.open"></option>
+            <option value="soon" data-i18n="status.soon"></option>
+            <option value="closed" data-i18n="status.closed"></option>
+          </select>
+        </label>
+        <p class="wide" id="message" role="status"></p>
+        <div class="actions">
+          <button class="button button--primary" type="submit" data-i18n="manage.save"></button>
+          <button class="button button--secondary" type="reset" data-i18n="manage.cancel"></button>
+        </div>
+      </form>
+
+      <ul id="manage-list"></ul>
+    </div>
+  </main>
+
+    <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="logo">GIRLS-IN-FTC</p>
+        <p data-i18n="footer.text"></p>
+      </div>
+      <nav class="footer__links">
+        <a href="index.html" data-i18n="nav.home"></a>
+        <a href="events.html" data-i18n="nav.events"></a>
+        <a href="index.html#about" data-i18n="nav.about"></a>
+        <a href="login.html" data-i18n="nav.organizer"></a>
+        <a href="https://www.firstinspires.org/programs/ftc/" target="_blank" rel="noopener">FIRST Tech Challenge</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

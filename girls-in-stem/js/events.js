@@ -32,7 +32,7 @@ export function createEventCard(event) {
   );
   return card;
 }
-import { events } from './data.js';
+import { loadEvents } from './data.js';
 
 export function initCatalog() {
   const form = document.querySelector('#filters');
@@ -51,7 +51,7 @@ export function initCatalog() {
   function render() {
     const query = search.value.trim().toLowerCase();
     const [from, to] = age.value ? age.value.split('-').map(Number) : [0, 99];
-    const found = events.filter((event) =>
+    const found = loadEvents().filter((event) =>
       Object.values(event.title).some((title) => title.toLowerCase().includes(query)) &&
       (!category.value || event.category === category.value) &&
       (!country.value || event.country === country.value) &&

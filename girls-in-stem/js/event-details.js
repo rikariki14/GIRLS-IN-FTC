@@ -1,5 +1,5 @@
 import { t } from './i18n.js';
-import { events } from './data.js';
+import { loadEvents } from './data.js';
 import { element } from './events.js';
 
 export function initEventDetails() {
@@ -7,7 +7,7 @@ export function initEventDetails() {
   if (!box) return; // мы не на странице события
 
   const id = new URLSearchParams(location.search).get('id');
-  const event = events.find((item) => item.id === id);
+  const event = 	loadEvents().find((item) => item.id === id);
 
   function render() {
     if (!event) {

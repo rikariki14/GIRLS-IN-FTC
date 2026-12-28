@@ -13,14 +13,14 @@ burger.addEventListener('click', () => {
   const isOpen = menu.classList.toggle('is-open');
   burger.setAttribute('aria-expanded', isOpen);
 });
-import { events } from './data.js';
+import { loadEvents } from './data.js';
 import { createEventCard, initCatalog } from './events.js';
 
 const featured = document.querySelector('#featured');
 
 function renderFeatured() {
   if (!featured) return;
-  featured.replaceChildren(...events.slice(0, 3).map(createEventCard));
+  featured.replaceChildren(...loadEvents().filter((e) => e.date >= new Date().toLocaleDateString('en-CA')).slice(0, 3).map(createEventCard));
 }
 
 renderFeatured();
@@ -32,3 +32,6 @@ initEventDetails();
 import { initDashboard } from './dashboard.js';
 
 initDashboard();
+import { initManageEvents } from './manage-events.js';
+
+initManageEvents();
