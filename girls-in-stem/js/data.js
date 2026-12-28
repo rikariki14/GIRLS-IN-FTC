@@ -30,3 +30,20 @@ export const events = [
     ['День экспериментов', 'Experiment day'], ['Талдыкорган', 'Taldykorgan'],
     ['Проверяйте гипотезы на практике.', 'Test your ideas with experiments.']),
 ];
+// Прошедшие демо-события для панели организатора
+const pastEvents = [
+  { ...demo('101', 'robotics', '2026-10-17', 'kz', 'offline', 12, 16, 'closed',
+    ['Робо-суббота', 'Robo Saturday'], ['Астана', 'Astana'], ['Демо', 'Demo']), planned: 30, actual: 27 },
+  { ...demo('102', 'coding', '2026-11-21', 'int', 'online', 13, 18, 'closed',
+    ['Час кода', 'Hour of code'], ['Онлайн', 'Online'], ['Демо', 'Demo']), planned: 50, actual: 41 },
+];
+
+export function loadEvents() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('girls-in-ftc-events'));
+    if (Array.isArray(saved)) return saved;
+  } catch {
+    console.warn('Не удалось прочитать события, показываем демо');
+  }
+  return [...pastEvents, ...events.map((event) => ({ ...event, planned: 20, actual: 0 }))];
+}

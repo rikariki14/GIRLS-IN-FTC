@@ -29,3 +29,6 @@ initCatalog();
 import { initEventDetails } from './event-details.js';
 
 initEventDetails();
+import { initDashboard } from './dashboard.js';
+
+initDashboard();
