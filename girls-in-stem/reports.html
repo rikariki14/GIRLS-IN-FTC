@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIRLS-IN-FTC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="container nav">
+      <a class="logo" href="index.html">GIRLS-IN-FTC</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu"></button>
+      <div class="menu" id="menu">
+        <a href="index.html" data-i18n="nav.home"></a>
+        <a href="events.html" data-i18n="nav.events"></a>
+        <a href="index.html#about" data-i18n="nav.about"></a>
+        <a href="login.html" data-i18n="nav.organizer"></a>
+        <div class="lang">
+          <button type="button" data-lang="ru">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+          <main class="container section workspace">
+    <nav class="sidebar">
+      <a href="dashboard.html" data-i18n="side.overview"></a>
+      <a href="manage-events.html" data-i18n="side.manage"></a>
+      <a href="reports.html" aria-current="page" data-i18n="side.reports"></a>
+      <a href="index.html" data-i18n="side.logout"></a>
+    </nav>
+    <div class="workspace__content">
+      <h1 data-i18n="side.reports"></h1>
+      <p class="no-print" data-i18n="dash.demo"></p>
+
+      <form class="filters" id="report-form">
+        <label><span data-i18n="report.from"></span><input type="date" name="from" required></label>
+        <label><span data-i18n="report.to"></span><input type="date" name="to" required></label>
+        <label><span data-i18n="report.event"></span><select name="eventId"></select></label>
+      </form>
+      <div class="actions no-print">
+        <button class="button button--primary" type="submit" form="report-form" data-i18n="report.generate"></button>
+        <button class="button button--secondary" type="button" id="print" data-i18n="report.print" disabled></button>
+      </div>
+
+      <div class="report" id="report" aria-live="polite"></div>
+    </div>
+  </main>
+  
+    <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="logo">GIRLS-IN-FTC</p>
+        <p data-i18n="footer.text"></p>
+      </div>
+      <nav class="footer__links">
+        <a href="index.html" data-i18n="nav.home"></a>
+        <a href="events.html" data-i18n="nav.events"></a>
+        <a href="index.html#about" data-i18n="nav.about"></a>
+        <a href="login.html" data-i18n="nav.organizer"></a>
+        <a href="https://www.firstinspires.org/programs/ftc/" target="_blank" rel="noopener">FIRST Tech Challenge</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

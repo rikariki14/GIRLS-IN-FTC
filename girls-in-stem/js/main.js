@@ -35,3 +35,6 @@ initDashboard();
 import { initManageEvents } from './manage-events.js';
 
 initManageEvents();
+import { initReports } from './reports.js';
+
+initReports();
