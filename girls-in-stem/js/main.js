@@ -38,3 +38,4 @@ initManageEvents();
 import { initReports } from './reports.js';
 
 initReports();
+import './ai.js';
