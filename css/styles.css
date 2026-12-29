@@ -141,3 +141,7 @@ button.button:disabled { opacity: .5; cursor: not-allowed; }
   .section { padding: 0; }
   .report { padding: 0; }
 }
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo::before { content: ""; width: 40px; height: 40px; background: url('../assets/icons/logo.jpeg') center / contain no-repeat; }
+.team { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--cloud); }
+.team a { text-decoration: underline; }
