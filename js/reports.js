@@ -20,6 +20,7 @@ export function initReports() {
   const { from, to, eventId } = form.elements;
   const preview = document.querySelector('#report');
   const printButton = document.querySelector('#print');
+  const aiButton = document.querySelector('#ai');
   let hasReport = false;
 
   from.value = '2026-01-01';
@@ -37,10 +38,11 @@ export function initReports() {
   }
 
   function showMessage(key) {
-    preview.replaceChildren(element('p', '', t(key)));
-    printButton.disabled = true;
-    hasReport = false;
-  }
+  preview.replaceChildren(element('p', '', t(key)));
+  printButton.disabled = true;
+  aiButton.disabled = true;
+  hasReport = false;
+}
 
   async function showReport() {
     if (from.value > to.value) {
@@ -83,6 +85,7 @@ export function initReports() {
       element('p', 'card__meta', t('dash.demo'))
     );
     printButton.disabled = false;
+    aiButton.disabled = false;
     hasReport = true;
     return true;
   }
