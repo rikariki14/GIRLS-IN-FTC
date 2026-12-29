@@ -27,3 +27,13 @@ form?.addEventListener('submit', (e) => {
 document.querySelector('[data-i18n="side.logout"]')?.addEventListener('click', () => {
   sessionStorage.removeItem(KEY);
 });
+// Показать или скрыть пароль
+const toggle = document.querySelector('#toggle-password');
+
+toggle?.addEventListener('click', () => {
+  const input = form.elements.password;
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  toggle.dataset.i18n = show ? 'login.hide' : 'login.show';
+  toggle.textContent = t(toggle.dataset.i18n);
+});

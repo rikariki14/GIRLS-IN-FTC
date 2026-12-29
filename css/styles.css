@@ -145,3 +145,105 @@ button.button:disabled { opacity: .5; cursor: not-allowed; }
 .logo::before { content: ""; width: 40px; height: 40px; background: url('../assets/icons/logo.jpeg') center / contain no-repeat; }
 .team { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--cloud); }
 .team a { text-decoration: underline; }
+/* Переливающаяся линия под шапкой */
+.header { position: relative; z-index: 20; }
+.header::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: linear-gradient(90deg, var(--violet), var(--rose), var(--violet)); background-size: 200% 100%; animation: shimmer 4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+
+
+/* Меню у логотипа */
+.logo-wrap { position: relative; }
+.dropdown { display: none; position: absolute; top: 100%; left: 0; min-width: 220px; padding: 10px; background: var(--white); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(36,32,58,.18); }
+.dropdown a { padding: 10px 12px; border-radius: 8px; }
+.dropdown a:hover { background: var(--cloud); }
+@media (hover: hover) { .logo-wrap:hover .dropdown, .logo-wrap:focus-within .dropdown { display: grid; } }
+
+/* Приподнимание */
+.card, .button, .categories a, .tiles li, .stats li, .manage-item, .sidebar a, .menu > a, .small-button { transition: translate .2s, box-shadow .2s, background .2s; }
+@media (hover: hover) {
+  :is(.card, .button:not(:disabled), .categories a, .tiles li, .stats li, .manage-item, .sidebar a, .menu > a, .small-button):hover { translate: 0 -4px; }
+  .card:hover { box-shadow: 0 16px 32px rgba(36,32,58,.16); }
+}
+
+/* Кубики */
+.tile { cursor: grab; touch-action: none; user-select: none; transition: translate .4s cubic-bezier(.3,1.6,.5,1); }
+.tile.is-dragging { cursor: grabbing; transition: none; position: relative; z-index: 1; box-shadow: 0 12px 24px rgba(0,0,0,.35); }
+
+/* Дизайны отчёта */
+.swatches { display: flex; gap: 10px; margin-top: 24px; }
+.swatch { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--plum); background: var(--white); cursor: pointer; }
+.swatch--plum { background: var(--plum); }
+.swatch--rose { background: var(--rose); }
+.swatch[aria-pressed="true"] { outline: 3px solid var(--violet); outline-offset: 2px; }
+.report { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.report[data-style="plum"] { background: var(--plum); color: var(--white); }
+.report[data-style="plum"] .tiles li { background: #3b345e; border-color: var(--violet); }
+.report[data-style="plum"] .card__meta { color: var(--rose); }
+.report[data-style="rose"] { background: #FBF0F7; border: 3px dashed var(--rose); text-align: center; }
+.report[data-style="rose"] .tiles li { border: 0; border-bottom: 8px solid var(--rose); }
+.report[data-style="rose"] .report__list { list-style: none; margin-left: 0; }
+@media print { .bubbles { display: none; } .report[data-style] { padding: 24px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubbles { display: none; }
+  .header::after { animation: none; }
+  .tile, .card, .button { transition: none; }
+}
+/* Liquid Glass */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+html { scroll-padding-top: 80px; }
+body {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(167,139,250,.35), transparent 40%),
+    radial-gradient(circle at 90% 70%, rgba(233,184,214,.5), transparent 40%),
+    var(--cloud);
+  background-attachment: fixed;
+}
+.header, .card, .categories a, .tiles li, .manage-item, .event-form {
+  background: rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 1px #fff, 0 8px 28px rgba(36,32,58,.1);
+}
+.header { position: sticky; top: 0; }
+.card, .categories a, .tiles li, .manage-item { border-radius: 24px; }
+.button, .small-button { border-radius: 99px; }
+
+/* Пружинистая плавность */
+.card, .button, .categories a, .tiles li, .stats li, .manage-item, .sidebar a, .menu > a, .small-button {
+  transition: translate .45s var(--spring), scale .35s var(--spring), box-shadow .3s, background .3s;
+}
+:is(.card, .button:not(:disabled), .categories a, .small-button):active { scale: .96; }
+
+@media print { body { background: #fff; } }
+@media (prefers-reduced-motion: reduce) {
+  .card, .button, .categories a, .tiles li, .stats li, .manage-item, .sidebar a, .menu > a, .small-button { transition: none; }
+}
+/* Меню поверх переливающейся полоски */
+.dropdown { z-index: 5; }
+
+/* Кубики пружинят при наведении */
+.tile { transition: translate .45s var(--spring), scale .35s var(--spring); }
+.tile.is-dragging { transition: none; scale: 1.04; }
+@media (hover: hover) { .tile:hover { scale: 1.04; } }
+
+/* Полосочка под ссылками в подвале */
+.footer__links a {
+  align-self: flex-start;
+  padding-bottom: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--rose)) left bottom / 0 3px no-repeat;
+  transition: background-size .35s ease;
+}
+.footer__links a:hover, .footer__links a:focus-visible { background-size: 100% 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .footer__links a { transition: none; }
+}
+/* Пояснение про ИИ */
+.ai-row { align-items: center; }
+.why-link { border: 0; background: none; color: var(--plum); font: 600 .95rem var(--font-body); text-decoration: underline; text-decoration-color: var(--violet); cursor: pointer; }
+.ai-info { position: fixed; inset: 0; margin: auto; width: min(420px, 100% - 40px); height: fit-content; padding: 28px; border: 2px solid var(--violet); border-radius: 24px; background: var(--white); color: var(--plum); box-shadow: 0 24px 60px rgba(36,32,58,.25); }
+.ai-info::backdrop { background: rgba(36,32,58,.4); backdrop-filter: blur(6px); }
+.ai-info p { margin: 12px 0 20px; }
+.password-toggle { grid-column: 1 / -1; justify-self: start; }

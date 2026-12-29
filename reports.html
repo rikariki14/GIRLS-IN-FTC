@@ -49,11 +49,16 @@
       </div>
 
       <div class="report" id="report" aria-live="polite"></div>
-            <div class="actions no-print">
-        <button class="button button--secondary" type="button" id="ai">ИИ-резюме / AI summary</button>
+                  <div class="actions ai-row no-print">
+        <button class="button button--secondary" type="button" id="ai" data-i18n="ai.button" disabled></button>
+        <button class="why-link" type="button" popovertarget="ai-info" data-i18n="ai.why"></button>
       </div>
-      <div class="report" id="ai-result" style="white-space: pre-line" aria-live="polite" hidden></div>
-    </div>
+      <div class="ai-info" id="ai-info" popover>
+        <h3 data-i18n="ai.title"></h3>
+        <p data-i18n="ai.text"></p>
+        <button class="small-button" type="button" popovertarget="ai-info" popovertargetaction="hide" data-i18n="ai.close"></button>
+      </div>
+      <div id="ai-result" hidden></div>
   </main>
 
     <footer class="footer">

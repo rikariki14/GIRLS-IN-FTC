@@ -41,3 +41,4 @@ initReports();
 import './ai.js';
 import './auth.js';
 import './team.js';
+import './effects.js';

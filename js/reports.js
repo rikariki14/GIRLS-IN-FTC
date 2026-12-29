@@ -2,8 +2,7 @@ import { t } from './i18n.js';
 import { loadEvents } from './data.js';
 import { element } from './events.js';
 
-// Текст собирается по шаблону, ИИ здесь нет. Позже эту функцию можно
-// заменить на запрос к своему серверу. API-ключ нельзя хранить в коде сайта!
+
 async function createReportText(data) {
   return t('report.summary')
     .replace('{from}', data.from)
