@@ -28,12 +28,14 @@ button?.addEventListener('click', async () => {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ code, lang, events }),
     });
-    if (!response.ok) throw new Error(response.status);
-    const { text } = await response.json();
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+    if (!data.text) throw new Error('empty_response');
+    const { text } = data;
     say(`Черновик от ИИ, проверьте его.\n\n${text}`, `AI draft, please check it.\n\n${text}`);
   } catch (error) {
     console.error(error);
-    say('Не получилось. Проверьте код команды и настройки сервера.', 'Something went wrong. Check the team code and server settings.');
+    say(`Ошибка: ${error.message}`, `Error: ${error.message}`);
   } finally {
     button.disabled = false;
   }
