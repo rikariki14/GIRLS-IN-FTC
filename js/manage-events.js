@@ -76,7 +76,7 @@ export function initManageEvents() {
     let error = '';
     if (!data.title || !data.description || !data.city) error = 'manage.empty';
     else if (Number(data.minAge) > Number(data.maxAge)) error = 'manage.ageError';
-    else if (!/^https?:\/\//i.test(data.url)) error = 'manage.urlError';
+    else if (!/^https?:\/\/\S+$/i.test(data.url) && !/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(data.url)) error = 'manage.urlError';
     if (error) {
       message.textContent = t(error);
       return;

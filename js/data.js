@@ -47,3 +47,5 @@ export function loadEvents() {
   }
   return [...pastEvents, ...events.map((event) => ({ ...event, planned: 20, actual: 0 }))];
 }
+// У демо-событий короткий id, у добавленных вами длинный
+export const getRealEvents = () => loadEvents().filter((e) => e.id.length > 3);

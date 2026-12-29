@@ -42,3 +42,16 @@ import './ai.js';
 import './auth.js';
 import './team.js';
 import './effects.js';
+import { getRealEvents } from './data.js';
+
+const real = getRealEvents();
+const homeStats = {
+  events: real.length,
+  girls: real.reduce((sum, e) => sum + (Number(e.actual) || 0), 0),
+  cities: new Set(real.filter((e) => e.format === 'offline').map((e) => e.city.ru.toLowerCase())).size,
+};
+document.querySelectorAll('[data-stat]').forEach((item) => {
+  item.textContent = homeStats[item.dataset.stat];
+});
+import './photos.js';
+import './lightbox.js';

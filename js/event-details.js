@@ -43,7 +43,7 @@ export function initEventDetails() {
     });
 
     const link = element('a', 'card__link', event.url);
-    link.href = event.url;
+    link.href = /^https?:/i.test(event.url) ? event.url : 'mailto:' + event.url;
     link.target = '_blank';
     link.rel = 'noopener';
     const linkCell = element('dd', '');
@@ -56,7 +56,7 @@ export function initEventDetails() {
       element('h1', '', event.title[lang]),
       element('p', 'lead', event.description[lang]),
       info,
-      element('p', 'card__meta', t('details.demo'))
+      element('p', 'card__meta', event.id.length > 3 ? '' : t('details.demo'))
     );
   }
 

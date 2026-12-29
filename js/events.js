@@ -22,7 +22,7 @@ export function createEventCard(event) {
   link.href = `event-details.html?id=${event.id}`;
 
   card.append(
-    element('p', 'badge', `${t('category.' + event.category)} (${t('card.demo')})`),
+    element('p', 'badge', t('category.' + event.category) + (event.id.length > 3 ? '' : ` (${t('card.demo')})`)),
     element('h3', '', event.title[lang]),
     element('p', '', event.description[lang]),
     element('p', 'card__meta', `${date}. ${place}`),

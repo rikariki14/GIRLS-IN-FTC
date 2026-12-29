@@ -1,6 +1,7 @@
 import { t } from './i18n.js';
-import { loadEvents } from './data.js';
+import { getRealEvents } from './data.js';
 import { element } from './events.js';
+import { photoGallery } from './photos.js';
 
 
 async function createReportText(data) {
@@ -25,7 +26,7 @@ export function initReports() {
   to.value = new Date().toLocaleDateString('en-CA');
 
   const eventsInPeriod = () =>
-    loadEvents().filter((e) => e.date >= from.value && e.date <= to.value);
+    getRealEvents().filter((e) => e.date >= from.value && e.date <= to.value);
 
   function fillEventList() {
     const lang = document.documentElement.lang;
@@ -78,6 +79,7 @@ export function initReports() {
       totals,
       element('p', '', `${t('report.categories')}: ${categories}`),
       list,
+      photoGallery(events.map((e) => e.id)),
       element('p', 'card__meta', t('dash.demo'))
     );
     printButton.disabled = false;

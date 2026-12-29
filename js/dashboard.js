@@ -1,5 +1,5 @@
 import { t } from './i18n.js';
-import { loadEvents } from './data.js';
+import { getRealEvents } from './data.js';
 import { element } from './events.js';
 
 export function initDashboard() {
@@ -8,7 +8,7 @@ export function initDashboard() {
 
   function render() {
     const lang = document.documentElement.lang;
-    const list = loadEvents();
+    const list = getRealEvents();
     const today = new Date().toLocaleDateString('en-CA'); // ГГГГ-ММ-ДД
     let reports = 0;
     try {
