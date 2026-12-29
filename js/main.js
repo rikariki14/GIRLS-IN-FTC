@@ -55,3 +55,4 @@ document.querySelectorAll('[data-stat]').forEach((item) => {
 });
 import './photos.js';
 import './lightbox.js';
+import './share.js';

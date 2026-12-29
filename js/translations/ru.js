@@ -134,4 +134,11 @@ export default {
   'photos.full': 'Память браузера заполнена. Удалите часть фото.',
   'photos.error': 'Не удалось открыть файл. Попробуйте JPG или PNG.',
   'photos.download': 'Скачать',
+  'sort.title': 'Группировать',
+  'sort.date': 'По дате',
+  'sort.type': 'По типу',
+  'report.download': 'Скачать отчёт',
+  'report.share': 'Поделиться',
+  'report.copied': 'Текст отчёта скопирован.',
+  'report.shareError': 'Не удалось поделиться. Скачайте отчёт.',
 };

@@ -23,7 +23,7 @@ button?.addEventListener('click', async () => {
   button.disabled = true;
   say('ИИ пишет…', 'AI is writing…');
   try {
-    const response = await fetch('/api/report', {
+    const response = await fetch('https://girls-in-ftc-ai.malyskarika.workers.dev/api/report', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ code, lang, events }),

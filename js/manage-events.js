@@ -12,6 +12,20 @@ export function initManageEvents() {
   let events = loadEvents();
   let editingId = null;
 
+  // Переключатель группировки
+  const sortBox = element('label', 'sort-box');
+  const sortLabel = element('span', '', t('sort.title'));
+  sortLabel.dataset.i18n = 'sort.title';
+  const sortSelect = document.createElement('select');
+  ['date', 'type'].forEach((value) => {
+    const option = new Option(t('sort.' + value), value);
+    option.dataset.i18n = 'sort.' + value;
+    sortSelect.append(option);
+  });
+  sortSelect.addEventListener('change', () => render());
+  sortBox.append(sortLabel, sortSelect);
+  list.before(sortBox);
+
   function setFormTitle(key) {
     formTitle.dataset.i18n = key;
     formTitle.textContent = t(key);
@@ -54,18 +68,34 @@ export function initManageEvents() {
       list.replaceChildren(element('li', 'manage-item', t('manage.none')));
       return;
     }
-    list.replaceChildren(...events.map((event) => {
+    const byType = sortSelect.value === 'type';
+    const groupName = (event) => byType
+      ? t('category.' + event.category)
+      : new Date(event.date + 'T00:00:00').toLocaleDateString(
+        lang === 'ru' ? 'ru-RU' : 'en-GB', { month: 'long', year: 'numeric' });
+    const sorted = [...events].sort((a, b) =>
+      (byType ? a.category.localeCompare(b.category) : 0) || b.date.localeCompare(a.date));
+
+    const rows = [];
+    let lastGroup = '';
+    sorted.forEach((event) => {
+      if (groupName(event) !== lastGroup) {
+        lastGroup = groupName(event);
+        rows.push(element('li', 'group-title', lastGroup));
+      }
+      const demoMark = event.id.length > 3 ? '' : ` (${t('card.demo')})`;
       const item = element('li', 'manage-item');
       item.append(
-        element('span', '', `${event.title[lang]}, ${event.date}`),
+        element('span', '', `${event.title[lang]}, ${event.date}${demoMark}`),
         createButton('manage.edit', () => startEdit(event)),
         createButton('manage.delete', () => {
           if (!confirm(t('manage.confirm'))) return;
           if (save(events.filter((other) => other.id !== event.id))) form.reset();
         })
       );
-      return item;
-    }));
+      rows.push(item);
+    });
+    list.replaceChildren(...rows);
   }
 
   form.addEventListener('submit', (e) => {
@@ -83,7 +113,6 @@ export function initManageEvents() {
     }
 
     const old = events.find((item) => item.id === editingId);
-    // Если текст не меняли, сохраняем оба перевода
     const bothLanguages = (key) => old && Object.values(old[key]).includes(data[key])
       ? old[key]
       : { ru: data[key], en: data[key] };

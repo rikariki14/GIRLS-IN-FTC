@@ -258,3 +258,7 @@ body {
 /* Стрелки и крестик цвета plum */
 .lightbox button.small-button { min-width: 44px; height: 44px; background: var(--plum); border-color: var(--plum); color: var(--white); font-size: 1.1rem; }
 .lightbox button.small-button:hover { background: #3b345e; }
+.sort-box { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0 8px; font-weight: 600; }
+.sort-box select { padding: 8px 14px; border: 1px solid var(--violet); border-radius: 99px; background: var(--white); color: var(--plum); font: 500 1rem var(--font-body); }
+.group-title { margin: 20px 0 8px; list-style: none; font: 700 1.15rem var(--font-heading); }
+.group-title::first-letter { text-transform: uppercase; }

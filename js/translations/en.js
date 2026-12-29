@@ -133,4 +133,11 @@ export default {
   'photos.full': 'Browser storage is full. Delete some photos.',
   'photos.error': 'Could not open the file. Try JPG or PNG.',
   'photos.download': 'Download',
+  'sort.title': 'Group',
+  'sort.date': 'By date',
+  'sort.type': 'By type',
+  'report.download': 'Download report',
+  'report.share': 'Share',
+  'report.copied': 'Report text copied.',
+  'report.shareError': 'Could not share. Download the report instead.',
 };

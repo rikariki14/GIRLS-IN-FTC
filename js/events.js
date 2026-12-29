@@ -58,6 +58,7 @@ export function initCatalog() {
       (!format.value || event.format === format.value) &&
       event.minAge <= to && event.maxAge >= from
     );
+    found.sort((a, b) => a.date.localeCompare(b.date));
     list.replaceChildren(...found.map(createEventCard));
     empty.hidden = found.length > 0;
   }
